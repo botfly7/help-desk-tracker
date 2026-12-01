@@ -52,18 +52,18 @@ def load_tickets():
 
 tickets, next_ticket_id = load_tickets()
 
-while choice != "6":
+while choice != "7":
     print("\nHelp Desk Ticket Tracker")
     print("1. Create a new ticket")
     print("2. View all tickets")
     print("3. Update ticket status")
     print("4. Delete ticket")
     print("5. Update ticket details")
-    print("6. Exit")
-
+    print("6. Search tickets")
+    print("7. Exit")
     choice = input("Enter your choice: ")
 
-    if choice not in ["1", "2", "3", "4", "5", "6"]:
+    if choice not in ["1", "2", "3", "4", "5", "6", "7"]:
         print("\nInvalid choice. Please try again.")
         continue
 
@@ -136,8 +136,18 @@ while choice != "6":
             save_tickets(tickets, next_ticket_id)
         else:
             print("\nTicket not found.")
-
+    
     if choice == "6":
+        ticket_id = input("Enter the ticket ID to search: ")
+        found_ticket = find_ticket(tickets, ticket_id)
+
+        if found_ticket:
+            print("\nTicket Found:")
+            print(found_ticket)
+        else:
+            print("\nTicket not found")
+
+    if choice == "7":
         print("\nExiting the Help Desk Ticket Tracker. Goodbye!")
 
-
+#test
